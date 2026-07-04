@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Spectroscopy Lab</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🧪 Virtual Spectroscopy Lab</h1>
+  <p class="subtitle">Understand Beer-Lambert Law visually</p>
+
+  <!-- NAVIGATION -->
+  <div class="nav">
+    <button onclick="showTab('experiment')">Experiment</button>
+    <button onclick="showTab('analyzer')">Analyzer</button>
+    <button onclick="showTab('report')">Report</button>
+  </div>
+
+  <!-- ================= EXPERIMENT ================= -->
+  <div id="experiment" class="tab active">
+
+    <h2>🔬 Spectrophotometer Simulation</h2>
+
+    <div class="lab">
+
+      <div class="unit">💡<br>Light Source</div>
+      <div class="beam"></div>
+
+      <div class="unit">🎛<br>Monochromator</div>
+      <div class="beam"></div>
+
+      <div class="cuvette">
+        <div class="liquid" id="liquid"></div>
+        <span class="label"></span>
+      </div>
+
+      <div class="beam" id="outBeam"></div>
+
+      <div class="unit detector">📊<br>Detector</div>
+
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+
+      <div class="control-box">
+        <label>Concentration (c)</label>
+        <span id="cVal">0</span>
+        <input type="range" id="conc" min="0" max="5" step="0.1" value="0">
+      </div>
+
+      <div class="control-box">
+        <label>Path Length (l)</label>
+        <span id="lVal">0</span>
+        <input type="range" id="path" min="0" max="5" step="0.1" value="0">
+      </div>
+
+    </div>
+
+    <!-- FORMULA -->
+    <div class="formula">
+      <h3>📘 Beer-Lambert Law</h3>
+      <p>A = ε × c × l</p>
+    </div>
+
+    <!-- SCREEN -->
+    <div class="screen">
+      <h3>💻 Instrument Display</h3>
+
+      <div class="screen-grid">
+        <div>Incident Intensity (I₀)</div>
+        <div>100</div>
+
+        <div>Output Intensity(I)</div>
+        <div id="resultText">100</div>
+
+        <div>Absorbance (A)</div>
+        <div id="absorbanceText">0</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ================= ANALYZER ================= -->
+  <div id="analyzer" class="tab">
+
+    <h2>📊 Spectrum Analyzer</h2>
+
+    <div class="analyzer-box">
+
+      <label class="upload-label">Upload Spectrum File (CSV)</label>
+      <input type="file" id="fileInput">
+
+      <div id="chart"></div>
+
+      <div id="results">
+        <p>📌 Upload data to analyze peaks</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ================= REPORT ================= -->
+  <div id="report" class="tab">
+
+    <h2>📄 Experiment Report</h2>
+
+    <p>Download your experiment data and results</p>
+
+    <button class="download-btn" onclick="generateReport()">
+      📥 Download PDF Report
+    </button>
+
+  </div>
+
+</div>
+
+<!-- LIBRARIES -->
+<script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
